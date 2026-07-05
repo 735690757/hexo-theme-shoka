@@ -1,11 +1,11 @@
 # Alternate site name
-alternate: Yume Shoka
+alternate: KarryLiu
 
 open_graph:
-  #twitter_id:
-  #google_plus:
-  #fb_admins:
-  #fb_app_id:
+#twitter_id:
+#google_plus:
+#fb_admins:
+#fb_app_id:
 
 # Assets
 statics: / #//cdn.jsdelivr.net/gh/username/RepositoryName@latest/
@@ -32,16 +32,16 @@ auto_scroll: true
 # Whether to show the loading cat
 loader:
   start: true # When entering the page
-  switch: true # When switching to another page
+  switch: false # When switching to another page
 
 # click with Firework
 fireworks:
   enable: true
   color:
-    # - "rgba(255,182,185,.9)"
-    # - "rgba(250,227,217,.9)"
-    # - "rgba(187,222,214,.9)"
-    # - "rgba(138,198,209,.9)"
+    - "rgba(255,182,185,.9)"
+    - "rgba(250,227,217,.9)"
+    - "rgba(187,222,214,.9)"
+    - "rgba(138,198,209,.9)"
 
 font:
   enable: true
@@ -87,15 +87,25 @@ font:
 # project of https://www.iconfont.cn/
 # //at.alicdn.com/t/font_1832207_c8i9n1ulxlt.css => 1832207_c8i9n1ulxlt
 iconfont: "1832207_igi8uaupcus"
+# iconfont: "4346165_guev0copdcq"
+# iconfont: "4346165_guev0copdcq"
 
+# //at.alicdn.com/t/c/font_4346165_guev0copdcq.css
+# //at.alicdn.com/t/c/font_4346165_m8fexn097or.css
 menu:
   home: / || home
-  # about: /about/ || user
-  # posts:
-  #   default: / || feather
-  #   archives: /archives/ || list-alt
-  #   categories: /categories/ || th
-  #   tags: /tags/ || tags
+  about: /about/ || user
+  posts:
+    default: / || feather
+    archives: /archives/ || list-alt
+    categories: /categories/ || th
+    tags: /tags/ || tags
+  橘子君-Ruxra: /music || music
+  开往: https://www.travellings.cn/go.html || paper-plane
+  友链: /friends/ || heart
+  OCFY: /ocfy || magic
+  #  短视频: /shortV || star
+
   # friends: /friends/ || heart
   # links: /links/ || magic
 
@@ -105,14 +115,14 @@ menu:
 # Value before `||` delimiter is the target permalink,
 # secend value is the name of Font icon.
 social:
-  #github: https://github.com/yourname || github || "#191717"
+  github: https://github.com/735690757 || github || "#191717"
   #google: https://plus.google.com/yourname || google
-  #twitter: https://twitter.com/yourname || twitter || "#00aff0"
-  #zhihu: https://www.zhihu.com/people/yourname || zhihu || "#1e88e5"
-  #music: https://music.163.com/#/user/home?id=yourid || cloud-music || "#e60026"
+  twitter: https://twitter.com/voALQtdacBTM4EY || twitter || "#00aff0"
+  email: mailto:735690757@qq.com || envelope || "#55acd5"
+  zhihu: https://www.zhihu.com/people/ruo-qian-ying || zhihu || "#1e88e5"
+  music: https://music.163.com/#/user/home?id=357759238 || cloud-music || "#e60026"
   #weibo: https://weibo.com/yourname || weibo || "#ea716e"
-  #about: https://about.me/yourname || address-card || "#3b5998"
-  #email: mailto:yourname@mail.com || envelope || "#55acd5"
+  about: https://about.me/karryliu || address-card || "#3b5998"
   #facebook: https://www.facebook.com/yourname || facebook
   #stackoverflow: https://stackoverflow.com/yourname || stack-overflow
   #youtube: https://youtube.com/yourname || youtube
@@ -122,10 +132,10 @@ social:
 
 sidebar:
   # Sidebar Position.
-  position: left
-  # position: right
+  # position: left
+  position: right
   # Replace the default avatar image and set the url here.
-  avatar: avatar.jpg
+  avatar: tx.jpg
 
 widgets:
   # if true, will show random posts
@@ -153,9 +163,9 @@ reward:
   # If true, reward will be displayed in every article by default.
   enable: true
   account:
-    wechatpay: /wechatpay.png
-    alipay: /alipay.png
-    paypal: /paypal.png
+    wechatpay: /myWxPay.jpg
+    alipay: /myAliPay.jpg
+    # paypal: /paypal.png
 
 # TagCloud settings for tags page.
 tagcloud:
@@ -165,7 +175,6 @@ tagcloud:
   start: "#72cecf" # Start color (hex, rgba, hsla or color keywords)
   end: "#ffbac3" # End color (hex, rgba, hsla or color keywords)
   amount: 200 # Amount of tags, change it if you have more than 200 tags
-
 
 # ---------------------------------------------------------------
 # Third Party Plugins & Services Settings
@@ -184,12 +193,14 @@ creative_commons:
 # Valine
 # For more information: https://github.com/amehime/MiniValine
 valine:
-  appId: #Your_appId
-  appKey: #Your_appkey
-  placeholder: ヽ(○´∀`)ﾉ♪ # Comment box placeholder
+  appId: FpFaX7y3ccEyPawAnHH0pFea-gzGzoHsz #Your_appId
+  appKey: XHh0Zqx2PwFhcKYVgPU2OcgC #Your_appkey
+  placeholder: "1. 提问前请先仔细阅读本文档⚡\n2. 其他任何问题💣，请提供详细描述和截图📸，祝食用愉快💪"
+
+  # placeholder: ヽ(○´∀`)ﾉ♪ # Comment box placeholder
   avatar: mp # Gravatar style : mp, identicon, monsterid, wavatar, robohash, retro
   pageSize: 10 # Pagination size
-  lang: en
+  lang: zh-CN
   visitor: true # Article reading statistic
   NoRecordIP: false # Whether to record the commenter IP
   serverURLs: # When the custom domain name is enabled, fill it in here (it will be detected automatically by default, no need to fill in)
@@ -205,24 +216,37 @@ valine:
     investor: "var(--color-pink)"
   tagMember:
     master:
-      # - hash of master@email.com
+      - 0f0c7f124402b280a2d4c08a7a305cee
       # - hash of master2@email.com
     friend:
+      - d523752beafe5cfc740886d49e326a82
       # - hash of friend@email.com
       # - hash of friend2@email.com
     investor:
-      # - hash of investor1@email.com
+    # - hash of investor1@email.com
 
 # bgm
 audio:
-  # - title: 列表1
-  #   list:
-  #    - https://music.163.com/#/playlist?id=2943811283
-  #    - https://music.163.com/#/playlist?id=2297706586
-  # - title: 列表2
-  #   list:
-  #    - https://music.163.com/#/playlist?id=2031842656
-
+  - title: 好听爱听
+    list:
+      - https://music.163.com/#/song?id=3331720194 # Fly High
+      - https://music.163.com/#/song?id=2155423468 # 希望有羽毛和翅膀
+      - https://music.163.com/#/song?id=3312980787 # 星念
+      - https://music.163.com/song?id=2603920585   # Blooming tomorrow
+      - https://music.163.com/#/song?id=1880730645 # River Flows In You
+      - https://music.163.com/#/song?id=1916915198 # 夏花
+      - https://music.163.com/#/song?id=498637173  # 寄夏予你
+      - https://music.163.com/#/song?id=1464027963 # 沫云
+      - https://music.163.com/#/song?id=1974004484 # 哈雷彗星
+      - https://music.163.com/#/song?id=1925356971 # 梦折纸
+      - https://music.163.com/#/song?id=1892607288 # 你的心愿
+  - title: 橘子君-SaMxz
+    list:
+      - https://music.163.com/#/song?id=3337538975 # Horizon Transition
+      - https://music.163.com/#/song?id=2707854003 # 未竟诗篇
+      - https://music.163.com/#/song?id=2662047979 # 荧光海浪
+      - https://music.163.com/#/song?id=2073001816 # 风起寻夏
+      - https://music.163.com/#/song?id=1967743702 # 逆光寻春
 # random image api
 image_server: # "https://acg.xydwz.cn/api/api.php"
 
@@ -231,6 +255,15 @@ image_server: # "https://acg.xydwz.cn/api/api.php"
 search:
   hits:
     per_page: 10
+#search:
+#  path: search.xml
+#  field: post
+#  content: true
+#  format: html
+#  enable: true
+#  type: local
+#  hits:
+#    per_page: 10
 
 # Dependencies: https://github.com/amehime/hexo-renderer-multi-markdown-it
 pangu: false
@@ -277,7 +310,6 @@ baidu_site_verification:
 # Enable baidu push so that the blog will push the url to baidu automatically which is very helpful for SEO.
 baidu_push: false
 
-
 #! ---------------------------------------------------------------
 #! DO NOT EDIT THE FOLLOWING `vendors` SETTINGS
 #! UNLESS YOU KNOW WHAT YOU ARE DOING
@@ -301,3 +333,112 @@ vendors:
     valine: gh/amehime/MiniValine@4.2.2-beta10/dist/MiniValine.min.js
     copy_tex: npm/katex@0.12.0/dist/contrib/copy-tex.min.js
     chart: npm/frappe-charts@1.5.0/dist/frappe-charts.min.iife.min.js
+
+# 本文作者： Ruri Shimotsuki @優萌初華
+# 本文链接： https://shoka.lostyu.me/computer-science/note/theme-shoka-doc/dependents/
+# 版权声明： 本站所有文章除特别声明外，均采用 (CC)BY-NC-SA 许可协议。转载请注明出处！
+
+markdown:
+  render: # 渲染器设置
+    html: false # 过滤 HTML 标签
+    xhtmlOut: true # 使用 '/' 来闭合单标签 （比如 <br />）。
+    breaks: true # 转换段落里的 '\n' 到 <br>。
+    linkify: true # 将类似 URL 的文本自动转换为链接。
+    typographer:
+    quotes: "“”‘’"
+  plugins: # markdown-it 插件设置
+    - plugin:
+        name: markdown-it-toc-and-anchor
+        enable: true
+        options: # 文章目录以及锚点应用的 class 名称，shoka 主题必须设置成这样
+          tocClassName: "toc"
+          anchorClassName: "anchor"
+    - plugin:
+        name: markdown-it-multimd-table
+        enable: true
+        options:
+          multiline: true
+          rowspan: true
+          headerless: true
+    - plugin:
+        name: ./markdown-it-furigana
+        enable: true
+        options:
+          fallbackParens: "()"
+    - plugin:
+        name: ./markdown-it-bracketed-spans
+        enable: true
+    - plugin:
+        name: ./markdown-it-attrs
+        enable: true
+    - plugin:
+        name: ./markdown-it-spoiler
+        enable: true
+        options:
+          title: "你知道得太多了"
+    - plugin:
+        name: markdown-it-mermaid
+        enable: true
+
+minify:
+  html:
+    enable: true
+    exclude: # 排除 hexo-feed 用到的模板文件
+      - "**/json.ejs"
+      - "**/atom.ejs"
+      - "**/rss.ejs"
+  css:
+    enable: true
+    exclude:
+      - "**/*.min.css"
+  js:
+    enable: true
+    mangle:
+      toplevel: true
+    output:
+    compress:
+    exclude:
+      - "**/*.min.js"
+
+
+autoprefixer:
+  exclude:
+    - "*.min.css"
+
+
+algolia:
+  appId: #Your appId
+  apiKey: #Your apiKey
+  adminApiKey: #Your adminApiKey
+  chunkSize: 5000
+  indexName: #"shoka"
+  fields:
+    - title #必须配置
+    - path #必须配置
+    - categories #推荐配置
+    - content:strip:truncate,0,2000
+    - gallery
+    - photos
+    - tags
+# 本文作者： Ruri Shimotsuki @優萌初華
+# 本文链接： https://shoka.lostyu.me/computer-science/note/theme-shoka-doc/dependents/
+# 版权声明： 本站所有文章除特别声明外，均采用 (CC)BY-NC-SA 许可协议。转载请注明出处！
+
+keywords: #站点关键词，用 “,” 分隔
+feed:
+  limit: 20
+  order_by: "-date"
+  tag_dir: false
+  category_dir: false
+  rss:
+    enable: true
+    template: "themes/shoka/layout/_alternate/rss.ejs"
+    output: "rss.xml"
+  atom:
+    enable: true
+    template: "themes/shoka/layout/_alternate/atom.ejs"
+    output: "atom.xml"
+  jsonFeed:
+    enable: true
+    template: "themes/shoka/layout/_alternate/json.ejs"
+    output: "feed.json"
