@@ -46,19 +46,13 @@
         </div>
         {{ partial('_partials/header.njk', {}, {cache: true}) }}
       </div>
-      <div id="imgs" class="pjax">
-      {%- set covers = _cover(page, 6) %}
-      {%- if covers.length == 6 %}
-        <ul>
-          {%- for image in covers %}
-          <li class="item" data-background-image="{{ image }}"></li>
-          {%- endfor %}
-        </ul>
-      {%- else %}
-          <img src="{{ covers }}">
-      {%- endif %}
-      </div>
+      <canvas id="rain-canvas"></canvas>
     </header>
+    {%- if page.cover %}
+    {%- set bgUrl = _image_url(page.cover, page.path) %}
+    {%- else %}
+    {%- set bgUrl = url_for('images/banner-bg.jpg') %}
+    {%- endif %}
     <div id="waves">
       <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
         <defs>
@@ -76,6 +70,7 @@
       <div class="inner">
         <div id="main" class="pjax">
           {% block content %}{% endblock %}
+          <script data-pjax>window.updateRainBannerBg && window.updateRainBannerBg("{{ bgUrl }}");</script>
         </div>
         <div id="sidebar">
           {% block sidebar %}{{ sidebar.render() }}{% endblock %}
@@ -149,6 +144,9 @@
 {{ _vendor_js() }}
 
 {{ _js('app.js')}}
+
+{{ _js('rain-banner.js')}}
+<script>initRainBanner('rain-canvas', { backgroundUrl: "{{ bgUrl }}" });</script>
 
 {{ partial('_partials/third-party/baidu-analytics.njk', {}, {cache: true}) }}
 
