@@ -41,6 +41,9 @@
             {%- if subtitle %}
             <p class="meta" itemprop="description">= {{ subtitle }} =</p>
             {%- endif %}
+            {%- if config.description %}
+            <p class="banner-desc">{{ config.description }}</p>
+            {%- endif %}
           {% endblock %}
           </div>
         </div>
