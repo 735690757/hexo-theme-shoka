@@ -22,44 +22,20 @@ $item {
 .index.wrap {
   .btn {
     position: absolute;
-    bottom: 0;
-    right: 0;
-    padding: .3rem 1rem;
-    border-radius: 1rem 0;
+    bottom: .625rem;
+    right: .625rem;
+    padding: .3rem .9375rem;
+    border-radius: 1rem;
+    font-size: $font-size-small;
+    font-weight: 500;
     color: var(--grey-0);
-    background-image: linear-gradient(to right, var(--color-pink) 0, var(--color-orange) 100%);
-
-    &::before {
-      position: absolute;
-      display: block;
-      content: '';
-      height: calc(100% - 1rem);
-      width: calc(100% - 1rem);
-      border-radius: 5rem;
-      left: .5rem;
-      top: .8rem;
-      box-shadow: 0 0 .6rem .6rem var(--color-pink-a3);
-      background-color: var(--color-pink-a3);
-    }
+    background: var(--primary-color);
+    box-shadow: 0 .125rem .5rem var(--color-red-a3);
+    the-transition();
 
     &:hover {
-      transform: translateZ(2.5rem);
-    }
-
-    &:hover::before {
-      transform: translateZ(-2.5rem);
-    }
-  }
-
-  .active .btn {  
-    transform-style: preserve-3d;
-    transform: translateZ(2rem);
-    backface-visibility: hidden;
-
-    &::before {
-      transform-style: preserve-3d;
-      transform: translateZ(-2rem);
-      backface-visibility: hidden;
+      transform: translateY(-2px);
+      box-shadow: 0 .375rem .75rem var(--color-red-a3);
     }
   }
 
@@ -119,7 +95,7 @@ $item {
       width: 100%;
       backface-visibility: hidden;
       transform-style: preserve-3d;
-      transition: ease-in-out 600ms;
+      transition: cubic-bezier(.4, 0, .2, 1) 500ms;
     }
 
     .cover {
@@ -146,20 +122,21 @@ $item {
         left: 0;
         right: 0;
         bottom: 0;
-        background-image: linear-gradient(135deg, #434343 0%, black 100%);
-        opacity: .25;
+        background-image: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,.55) 100%);
         z-index: $zindex-0;
       }
 
       span {
         font-size: $font-size-smallest;
         position: absolute;
-        right: .9375rem;
-        top: .625rem;
-        padding: 0 .3125rem;
-        border-radius: .3125rem;
-        box-shadow: 0 0rem .3125rem .0625rem rgba(0,0,0,.6);
-        background: rgba(0,0,0,.5);
+        right: .75rem;
+        top: .5rem;
+        padding: .125rem .5rem;
+        border-radius: .75rem;
+        background: rgba(255,255,255,.15);
+        backdrop-filter: blur(6px);
+        color: var(--grey-0);
+        font-weight: 500;
       }
     }
 
@@ -253,10 +230,11 @@ $item {
     }
 
     &:hover {
-      box-shadow: 0 0 2rem var(--box-bg-shadow);
+      transform: translateY(-4px);
+      box-shadow: 0 .5rem 2rem var(--box-bg-shadow);
 
       .cover img {
-        transform: scale(1.05) rotate(1deg);
+        transform: scale(1.08);
       }
     }
   }
@@ -363,10 +341,9 @@ $item {
     }
 
     .btn {
-      left: 0;
+      left: .625rem;
       right: auto;
-      border-radius: 0 1rem;
-      background-image: linear-gradient(to right, var(--color-orange) 0, var(--color-pink) 100%);
+      border-radius: 1rem;
     }
 
     .meta.footer {
@@ -376,7 +353,7 @@ $item {
 
     &:hover {
       .cover img {
-        transform: scale(1.05) rotate(-1deg);
+        transform: scale(1.08);
       }
     }
   }
