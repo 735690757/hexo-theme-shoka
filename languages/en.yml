@@ -34,6 +34,8 @@ index:
   posts: Post List
   random_posts: Random Posts
   recent_comments: Recent Comments
+  sort_date: Default Sort
+  sort_updated: Recently Updated
 
 post:
   posted: Posted on

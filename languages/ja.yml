@@ -34,6 +34,8 @@ index:
   posts: 記事のリスト
   random_posts: ランダムな記事
   recent_comments: 最近のコメント
+  sort_date: デフォルトの並べ替え
+  sort_updated: 最近更新された
 
 post:
   posted: 投稿日

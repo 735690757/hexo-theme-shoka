@@ -34,6 +34,8 @@ index:
   posts: 文章列表
   random_posts: 随机文章
   recent_comments: 最新评论
+  sort_date: 默认排序
+  sort_updated: 最近更新
 
 post:
   posted: 发表于
