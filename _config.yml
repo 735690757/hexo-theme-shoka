@@ -376,9 +376,9 @@ markdown:
         enable: true
         options:
           title: "你知道得太多了"
-    - plugin:
-        name: markdown-it-mermaid
-        enable: true
+#    - plugin:
+#        name: markdown-it-mermaid
+#        enable: false
 
 minify:
   html:
