@@ -15,7 +15,7 @@ const sideBar = $('#sidebar');
 const siteBrand = $('#brand');
 var toolBtn = $('#tool'), toolPlayer, backToTop, goToComment, showContents;
 var siteSearch = $('#search');
-var siteNavHeight, headerHightInner, headerHight;
+var siteNavHeight, headerHightInner, headerHight, navThreshold;
 var oWinHeight = window.innerHeight;
 var oWinWidth = window.innerWidth;
 var LOCAL_HASH = 0, LOCAL_URL = window.location.href;
@@ -171,6 +171,10 @@ const resizeHandle = function (event) {
   siteNavHeight = siteNav.height();
   headerHightInner = siteHeader.height();
   headerHight = headerHightInner + $('#waves').height();
+  // On posts, switch when the top of the waves crosses the bottom of the bar.
+  const isPost = document.querySelector('#main > .article.wrap');
+  navThreshold = headerHightInner - (isPost ? siteNavHeight : 0);
+  siteNav.toggleClass('show', window.pageYOffset > navThreshold);
 
   if(oWinWidth != window.innerWidth)
     sideBarToggleHandle(null, 1);
@@ -184,7 +188,7 @@ const scrollHandle = function (event) {
   var winHeight = window.innerHeight;
   var docHeight = getDocHeight();
   var contentVisibilityHeight = docHeight > winHeight ? docHeight - winHeight : document.body.scrollHeight - winHeight;
-  var SHOW = window.pageYOffset > headerHightInner;
+  var SHOW = window.pageYOffset > navThreshold;
   var startScroll = window.pageYOffset > 0;
 
   if (SHOW) {

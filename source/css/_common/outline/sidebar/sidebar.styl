@@ -38,6 +38,28 @@
   }
 }
 
+// Slide the post directory with the bar so its active tab stays out of the glass.
++desktop() {
+  #container:has(#nav.show:not(.down)) {
+    --directory-offset: var(--nav-height);
+  }
+
+  #main:has(> .article.wrap) + #sidebar {
+    position: sticky;
+    top: var(--directory-offset, 0px);
+    bottom: auto;
+
+    &.affix > .inner {
+      position: relative;
+    }
+
+    .panels {
+      max-height: calc(100vh - var(--directory-offset, 0px));
+      the-transition(property: max-height);
+    }
+  }
+}
+
 .panels {
   padding: 4.6875rem 0 2rem;
   width: 100%;
