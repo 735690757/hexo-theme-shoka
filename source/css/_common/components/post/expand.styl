@@ -195,6 +195,9 @@
   }
 
   .katex-display {
+    // Keep wide formulas inside the article while KaTeX styles are loading.
+    display: block;
+    max-width: 100%;
     overflow-x: scroll;
     overflow-y: hidden;
   }

@@ -252,7 +252,11 @@ const postBeauty = function () {
     fullscreenBtn.addEventListener('click', fullscreenHandle);
     caption && caption.addEventListener('click', fullscreenHandle);
 
-    if(code_container && code_container.find("tr").length > 15) {
+    const lineCount = code_container ? code_container.find("tr").length : 0;
+    if (lineCount && lineCount <= 15) {
+      element.style.setProperty('--code-height', 'calc(' + lineCount + 'lh + .625rem)');
+    }
+    if(lineCount > 15) {
 
       code_container.style.maxHeight = "300px";
       code_container.insertAdjacentHTML('beforeend', '<div class="show-btn"><i class="ic i-angle-down"></i></div>');

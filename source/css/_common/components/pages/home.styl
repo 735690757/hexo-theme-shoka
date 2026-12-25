@@ -207,6 +207,20 @@ $item {
   }
 }
 
+// Keep the original bottom edge under the pointer as the card lifts.
+lift-post-card(distance) {
+  transform: translateY(-1 * distance);
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: distance;
+  }
+}
+
 .segments {
   the-flex();
 
@@ -230,7 +244,7 @@ $item {
     }
 
     &:hover {
-      transform: translateY(-4px);
+      lift-post-card(4px);
       box-shadow: 0 .5rem 2rem var(--box-bg-shadow);
 
       .cover img {
@@ -436,7 +450,7 @@ $item {
     }
 
     &:hover {
-      transform: translateY(-3px);
+      lift-post-card(3px);
       box-shadow: 0 .375rem 1.25rem var(--box-bg-shadow);
 
       .post-date-badge {

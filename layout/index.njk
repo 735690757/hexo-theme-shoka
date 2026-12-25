@@ -149,6 +149,7 @@
     var pagePosts = sorted.slice(start, end);
 
     clientPosts.innerHTML = pagePosts.map(renderPostItem).join('');
+    if (window.pjax) window.pjax.refresh(clientPosts);
     clientPosts.style.display = '';
     serverPosts.style.display = 'none';
     serverPagination.style.display = 'none';

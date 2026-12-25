@@ -73,7 +73,12 @@
       <div class="inner">
         <div id="main" class="pjax">
           {% block content %}{% endblock %}
-          <script data-pjax>window.updateRainBannerBg && window.updateRainBannerBg("{{ bgUrl }}");</script>
+          <script data-pjax>
+            if (window.updateRainBannerBg) {
+              const cover = document.querySelector('.cover-transition:not(.returning) img');
+              window.updateRainBannerBg(cover ? cover.src : "{{ bgUrl }}");
+            }
+          </script>
         </div>
         <div id="sidebar">
           {% block sidebar %}{{ sidebar.render() }}{% endblock %}
@@ -146,6 +151,7 @@
 
 {{ _js('app.js')}}
 {{ _js('post-preview.js')}}
+{{ _js('cover-transition.js')}}
 
 {{ _js('rain-banner.js')}}
 <script>initRainBanner('rain-canvas', { backgroundUrl: "{{ bgUrl }}" });</script>

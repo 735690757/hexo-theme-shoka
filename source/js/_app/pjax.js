@@ -42,6 +42,8 @@ const pjaxReload = function () {
       }); // 'transition.slideRightOut'
   }
 
+  if (document.querySelector('.cover-transition')) return
+
   $('#main').innerHTML = ''
   $('#main').appendChild(loadCat.lastChild.cloneNode(true));
   pageScroll(0);
@@ -146,9 +148,15 @@ const siteRefresh = function (reload) {
 
   Loader.hide()
 
-  setTimeout(function(){
-    positionInit()
-  }, 500);
+  const coverTransition = document.querySelector('.cover-transition')
+  if (!coverTransition) {
+    setTimeout(positionInit, 500)
+  } else if (!coverTransition.classList.contains('returning')) {
+    const postUrl = LOCAL_URL
+    setTimeout(function() {
+      if (postUrl === LOCAL_URL && !window.scrollY) positionInit()
+    }, 1450)
+  }
 
   cardActive()
 

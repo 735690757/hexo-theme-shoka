@@ -32,6 +32,12 @@ code,
 }
 
 
+// Reserve the caption and code height without laying out off-screen token spans.
+figure.highlight:not(.fullscreen) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto calc(3.125rem + var(--code-height, 300px));
+}
+
 // 代码样式
 :not(pre)>code {
   color: var(--primary-color);

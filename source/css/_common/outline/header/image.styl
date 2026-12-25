@@ -9,3 +9,46 @@
   z-index: -9;
   background-color: #363636;
 }
+
+.cover-transition {
+  position: fixed;
+  inset: 0;
+  z-index: $zindex-5;
+  overflow: hidden;
+
+  > div {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    contain: strict;
+  }
+
+  > div:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-origin: top left;
+  }
+
+  .cover-backdrop {
+    z-index: -1;
+    inset: -4rem;
+    background-size: cover;
+    background-position: center;
+    filter: blur(2rem) brightness(.68);
+  }
+
+  img {
+    flex: none;
+    margin: 0;
+    max-width: none;
+    object-fit: cover;
+  }
+}
+
+// Returning from a cover restores the same list, already visible at its saved position.
+body.loaded #main .index.wrap.restored {
+  &, .segments > .item.show, .post-item, .lozaded {
+    animation: none;
+  }
+}
