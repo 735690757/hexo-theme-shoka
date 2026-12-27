@@ -31,19 +31,43 @@
     transform-origin: top left;
   }
 
-  .cover-backdrop {
-    z-index: -1;
-    inset: -4rem;
-    background-size: cover;
-    background-position: center;
-    filter: blur(2rem) brightness(.68);
-  }
-
   img {
     flex: none;
     margin: 0;
     max-width: none;
     object-fit: cover;
+  }
+}
+
+.cover-transition .cover-backdrop, .cover-pull-bg {
+  z-index: -1;
+  inset: -4rem;
+  background-size: cover;
+  background-position: center;
+  filter: blur(2rem) brightness(.68);
+}
+
+.cover-pull-bg {
+  position: fixed;
+  pointer-events: none;
+}
+
+#container.cover-pulling {
+  transform-origin: top center;
+  cursor: grabbing;
+  user-select: none;
+
+  // Blend the rain and heading into the clean cover before handing off to the card.
+  > .cover-pull-image {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100vh;
+    min-height: 25rem;
+    z-index: $zindex-5;
+    pointer-events: none;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.05);
   }
 }
 
