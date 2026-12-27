@@ -146,6 +146,7 @@ const siteRefresh = function (reload) {
   registerExtURL()
   postBeauty()
   tabFormat()
+  revealPostText()
 
   toolPlayer.player.load(LOCAL.audio || CONFIG.audio || {})
 
