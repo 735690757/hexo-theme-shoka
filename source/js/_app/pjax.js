@@ -1,7 +1,9 @@
+let refreshNavPill
 const domInit = function() {
   $.each('.overview .menu > .item', function(el) {
     siteNav.child('.menu').appendChild(el.cloneNode(true));
   })
+  refreshNavPill = initNavPill(siteNav.child('.menu'))
 
   loadCat.addEventListener('click', Loader.vanish);
   menuToggle.addEventListener('click', sideBarToggleHandle);
@@ -136,6 +138,7 @@ const siteRefresh = function (reload) {
   resizeHandle()
 
   menuActive()
+  refreshNavPill()
 
   sideBarTab()
   sidebarTOC()
